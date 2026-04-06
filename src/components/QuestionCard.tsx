@@ -26,6 +26,7 @@ interface QuestionCardProps {
   onSelectOption: (option: string) => void;
   onReveal: () => void;
   onOpenReviewNotes: () => void;
+  onHintUsed?: () => void;
 }
 
 export default function QuestionCard({
@@ -41,6 +42,7 @@ export default function QuestionCard({
   onSelectOption,
   onReveal,
   onOpenReviewNotes,
+  onHintUsed,
 }: QuestionCardProps) {
   const [hintVisible, setHintVisible] = useState(false);
   const [note, setNote] = useState("");
@@ -114,7 +116,10 @@ export default function QuestionCard({
         <div className="mb-4">
           <button
             type="button"
-            onClick={() => setHintVisible((v) => !v)}
+            onClick={() => {
+              setHintVisible((v) => !v);
+              if (!hintVisible) onHintUsed?.();
+            }}
             className="rounded-2xl border-2 border-duo-gray/20 bg-duo-gray-bg px-4 py-2 text-sm font-bold text-duo-gray hover:border-duo-green hover:bg-duo-green/10"
           >
             {hintVisible ? "Hide hint" : "💡 Hint"}
