@@ -9,7 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-nunito)", "system-ui", "sans-serif"],
+        sans: ["Nunito", "system-ui", "sans-serif"],
       },
       colors: {
         duo: {
@@ -21,6 +21,8 @@ const config: Config = {
           "orange-hover": "#E68600",
           red: "#FF4B4B",
           "red-hover": "#E04040",
+          purple: "#A855F7",
+          "purple-hover": "#9333EA",
           gray: "#4B4B4B",
           "gray-light": "#757575",
           "gray-bg": "#F7F7F7",

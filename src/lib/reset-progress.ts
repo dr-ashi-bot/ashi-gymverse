@@ -1,6 +1,7 @@
 /**
  * Clears all local progress: points, hearts, streak, daily goal,
- * session history, concepts to revise, notes, and session timer.
+ * session history, concepts to revise, notes, session timer,
+ * achievements, stats, levels, quests, and power-ups.
  * Safe to call from client only (uses window).
  */
 export function resetAllProgress(): void {
@@ -17,6 +18,13 @@ export function resetAllProgress(): void {
     "ashi-duo-streak",
     "ashi-duo-goal-date",
     "ashi-duo-goal-count",
+    // New gamification systems
+    "ashi-gymverse-achievements",
+    "ashi-gymverse-stats",
+    "ashi-gymverse-level-data",
+    "ashi-gymverse-daily-challenges",
+    "ashi-gymverse-weekly-quests",
+    "ashi-gymverse-powerups",
   ];
 
   keys.forEach((key) => localStorage.removeItem(key));

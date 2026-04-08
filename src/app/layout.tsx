@@ -1,16 +1,9 @@
 import type { Metadata } from "next";
-import { Nunito } from "next/font/google";
 import "./globals.css";
 
-const nunito = Nunito({
-  subsets: ["latin"],
-  variable: "--font-nunito",
-  weight: ["400", "600", "700", "800"],
-});
-
 export const metadata: Metadata = {
-  title: "Ashi Gymverse",
-  description: "Gamified learning app for 5th graders",
+  title: "Ora Lab — Learn, Play, Master!",
+  description: "Gamified learning app for 5th-6th graders. Math, Science, Language Arts & Social Studies with achievements, quests, and power-ups!",
 };
 
 export default function RootLayout({
@@ -19,7 +12,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={nunito.variable}>
+    <html lang="en">
+      <head>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className="font-sans antialiased">{children}</body>
     </html>
   );
